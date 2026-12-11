@@ -22,6 +22,7 @@ import com.google.android.material.appbar.MaterialToolbar
 import com.sfl.browser.R
 import com.sfl.browser.data.ItemIcons
 import com.sfl.browser.data.Prefs
+import com.sfl.browser.data.DeveloperAccess
 import com.sfl.browser.data.TimerFeed
 import com.sfl.browser.notify.FarmTimer
 import com.sfl.browser.notify.FarmDay
@@ -31,6 +32,7 @@ import com.sfl.browser.notify.isMachineOilAlert
 import java.text.NumberFormat
 import com.sfl.browser.ui.SystemBarInsets
 import com.sfl.browser.ui.NativeFont
+import com.sfl.browser.ui.DebugOptionsActivity
 import com.sfl.browser.ui.dp
 
 /**
@@ -90,7 +92,10 @@ abstract class TimerScreenActivity : PaletteActivity() {
             R.string.overview_title to OverviewActivity::class.java,
             R.string.timeline_title to TimelineActivity::class.java,
             R.string.farm_tasks_title to FarmTasksActivity::class.java,
-        ).filter { (label, _) -> label != titleRes }.forEach { (label, activity) ->
+            R.string.debug_options_title to DebugOptionsActivity::class.java,
+        ).filter { (label, _) ->
+            label != titleRes && (label != R.string.debug_options_title || DeveloperAccess.available(this))
+        }.forEach { (label, activity) ->
             toolbar.menu.add(label).setOnMenuItemClickListener {
                 startActivity(Intent(this, activity))
                 finish()

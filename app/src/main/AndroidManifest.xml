@@ -117,6 +117,12 @@
             android:exported="false"
             android:parentActivityName=".ui.SettingsActivity" />
 
+        <activity
+            android:name=".ui.DebugOptionsActivity"
+            android:exported="false"
+            android:label="@string/debug_options_title"
+            android:parentActivityName=".ui.MainActivity" />
+
         <!-- Farm timers, grouped by type. -->
         <activity
             android:name=".overview.OverviewActivity"
@@ -135,6 +141,13 @@
             android:name=".overview.FarmTasksActivity"
             android:exported="false"
             android:label="@string/farm_tasks_title"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <!-- What each way of feeding a cow costs, level by level. -->
+        <activity
+            android:name=".overview.CowFeedActivity"
+            android:exported="false"
+            android:label="@string/cow_feed_title"
             android:parentActivityName=".ui.MainActivity" />
 
         <!-- Fired by TimerAlarm at a timer's ready time. Not exported: only

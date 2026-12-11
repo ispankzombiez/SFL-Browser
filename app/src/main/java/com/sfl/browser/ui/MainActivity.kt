@@ -47,6 +47,7 @@ import com.sfl.browser.notify.TimerAlarm
 import com.sfl.browser.overview.OverviewActivity
 import com.sfl.browser.overview.FarmTasksActivity
 import com.sfl.browser.overview.TimelineActivity
+import com.sfl.browser.data.DeveloperAccess
 import com.sfl.browser.wallet.EthereumBridge
 import com.sfl.browser.wallet.WalletConnectManager
 import org.json.JSONObject
@@ -607,6 +608,7 @@ class MainActivity : PaletteActivity() {
         findViewById<ImageButton>(R.id.btnOptions).setOnClickListener { button ->
             PopupMenu(this, button).apply {
                 menuInflater.inflate(R.menu.browser_menu, menu)
+                menu.findItem(R.id.menu_debug_options).isVisible = DeveloperAccess.available(this@MainActivity)
                 for (i in 0 until menu.size()) {
                     val item = menu.getItem(i)
                     item.title = SpannableString(item.title ?: "").apply {
@@ -704,6 +706,11 @@ class MainActivity : PaletteActivity() {
 
         R.id.menu_farm_tasks -> {
             startActivity(Intent(this, FarmTasksActivity::class.java))
+            true
+        }
+
+        R.id.menu_debug_options -> {
+            if (DeveloperAccess.available(this)) startActivity(Intent(this, DebugOptionsActivity::class.java))
             true
         }
 

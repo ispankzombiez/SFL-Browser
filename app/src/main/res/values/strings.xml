@@ -27,6 +27,30 @@
     <string name="err_no_data">Nothing to show yet.</string>
     <string name="empty_overview">No timers running on this farm right now.</string>
     <string name="empty_timeline">Nothing is finishing soon.</string>
+
+    <!-- Cow feed cost comparison -->
+    <string name="cow_feed_title">Cow feed costs</string>
+    <string name="cow_feed_subtitle">The cheapest way to level a cow, priced off the marketplace</string>
+    <string name="cow_feed_update">Update prices &amp; boosts</string>
+    <string name="cd_update_prices">Update marketplace prices and farm boosts</string>
+    <string name="cow_feed_table_title">Cost to reach the next level</string>
+    <string name="cow_feed_zoom_hint">Pinch to zoom · swipe to scroll</string>
+    <string name="cow_feed_col_level">Level</string>
+    <string name="cow_feed_row_unit">1 unit</string>
+    <string name="cow_feed_row_feeding">1 feed</string>
+    <string name="cow_feed_no_price">no listing</string>
+    <string name="cow_feed_empty">No marketplace prices yet — tap Update prices to fetch them.</string>
+    <string name="cow_feed_report">Prices updated %1$s · report %2$s</string>
+    <string name="cow_feed_legend">Costs use marketplace floor prices in FLOWER and start at the beginning of each level. The preferred feed gives more XP: Kernel Blend at levels 0–2, Hay at 3–5, NutriBarley at 6–9, and Mixed Grain at 10–14. The game feeds crops in batches based on the preferred feed\'s XP; each feed in a batch consumes 5 units before boosts. Beetles are fed one at a time and are not boosted. The cheapest available option is highlighted green.</string>
+    <string name="cow_feed_boosts_title">Feed boosts</string>
+    <string name="cow_feed_boosts_none">No boosts detected — calculations use base rates.</string>
+    <string name="cow_feed_boosts_pending">Checking your farm for boosts…</string>
+    <string name="cow_feed_boosts_note">Applied to the crop feeds in the table below.</string>
+    <string name="cow_feed_boost_free">%1$s — all cow feed is free</string>
+    <string name="cow_feed_boost_feed">%1$s — feed %2$s</string>
+    <string name="cow_feed_boost_xp">%1$s — feed XP %2$s</string>
+    <string name="cow_feed_boost_both">%1$s — feed XP %2$s, feed %3$s</string>
+    <string name="cow_feed_free">free</string>
     <string name="timer_group_count">%1$dx</string>
     <string name="cd_expand_group">Show items in group</string>
     <string name="cd_collapse_group">Hide items in group</string>

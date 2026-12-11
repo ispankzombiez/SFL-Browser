@@ -80,6 +80,13 @@ object Prefs {
     private fun sp(context: Context): SharedPreferences =
         context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
+    /** Explicit unlock persists across app launches; debug builds do not need it. */
+    fun developerMode(context: Context): Boolean = sp(context).getBoolean("developerMode", false)
+
+    fun setDeveloperMode(context: Context, enabled: Boolean) {
+        sp(context).edit().putBoolean("developerMode", enabled).apply()
+    }
+
     // ------------------------------------------------------------- API / farm
 
     /** The Community API key. Encrypted at rest by [SecureStore], never in the APK. */

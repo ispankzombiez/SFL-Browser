@@ -27,6 +27,7 @@
         android:text="@string/settings_dev_donation_heading" />
 
     <TextView
+        android:id="@+id/donationAddress"
         style="@style/SettingsLabel"
         android:breakStrategy="simple"
         android:fontFamily="monospace"

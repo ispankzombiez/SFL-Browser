@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The cow feed spreadsheet: a title chip, a horizontally scrolling grid of
+     one row per level-up, and a footnote explaining what the cells mean.
+     Rows and cells are built by CowFeedActivity. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/sfl_bg_panel"
+    android:orientation="vertical"
+    android:padding="8dp"
+    android:tag="palette-panel">
+
+    <TextView
+        android:id="@+id/txtSectionTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="6dp"
+        android:background="@drawable/sfl_chip_default"
+        android:paddingStart="10dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="10dp"
+        android:paddingBottom="4dp"
+        android:tag="palette-neutral"
+        android:textColor="@color/sfl_on_chip_default"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="6dp"
+        android:text="@string/cow_feed_zoom_hint"
+        android:textColor="@color/sfl_ink"
+        android:textSize="11sp" />
+
+    <com.sfl.browser.overview.ZoomChartView
+        android:id="@+id/chartScroll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fadeScrollbars="true"
+        android:scrollbars="horizontal">
+
+        <com.sfl.browser.overview.ZoomLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:id="@+id/table"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+        </com.sfl.browser.overview.ZoomLayout>
+
+    </com.sfl.browser.overview.ZoomChartView>
+
+    <TextView
+        android:id="@+id/txtFootnote"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textColor="@color/sfl_ink"
+        android:textSize="11sp" />
+
+</LinearLayout>

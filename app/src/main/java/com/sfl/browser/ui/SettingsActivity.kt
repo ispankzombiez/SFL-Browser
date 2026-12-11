@@ -41,6 +41,7 @@ import com.google.android.material.materialswitch.MaterialSwitch
 import com.google.android.material.tabs.TabLayout
 import com.sfl.browser.R
 import com.sfl.browser.data.HomeTabs
+import com.sfl.browser.data.DeveloperAccess
 import com.sfl.browser.data.HomeTab
 import com.sfl.browser.data.ItemIcons
 import com.sfl.browser.data.Prefs
@@ -180,6 +181,9 @@ class SettingsActivity : PaletteActivity() {
         }
         findViewById<Button>(R.id.btnAboutDev).setOnClickListener {
             startActivity(SettingsInfoActivity.intent(this, SettingsInfoActivity.PAGE_ABOUT_DEV))
+        }
+        findViewById<Button>(R.id.btnDebugOptions).setOnClickListener {
+            if (DeveloperAccess.available(this)) startActivity(Intent(this, DebugOptionsActivity::class.java))
         }
         findViewById<Button>(R.id.btnCredits).setOnClickListener {
             startActivity(SettingsInfoActivity.intent(this, SettingsInfoActivity.PAGE_CREDITS))
@@ -350,6 +354,8 @@ class SettingsActivity : PaletteActivity() {
 
     override fun onResume() {
         super.onResume()
+        findViewById<View>(R.id.btnDebugOptions).visibility =
+            if (DeveloperAccess.available(this)) View.VISIBLE else View.GONE
         val exactAlarmGranted = TimerAlarm.canScheduleExact(this)
         if (exactAlarmGrantOnResume != null && exactAlarmGrantOnResume != exactAlarmGranted) {
             TimerAlarm.scheduleAll(this, forceRearm = true)

@@ -11,14 +11,19 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.Toast
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.appbar.MaterialToolbar
 import com.sfl.browser.R
 import com.sfl.browser.data.Prefs
+import com.sfl.browser.data.DeveloperUnlockCounter
 
 class SettingsInfoActivity : PaletteActivity() {
+    private lateinit var developerTaps: DeveloperUnlockCounter
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        developerTaps = DeveloperUnlockCounter(savedInstanceState?.getInt(STATE_DEVELOPER_TAPS) ?: 0)
         setContentView(R.layout.activity_settings_info)
         SystemBarInsets.apply(window, findViewById(R.id.settingsInfoRoot))
 
@@ -54,6 +59,15 @@ class SettingsInfoActivity : PaletteActivity() {
             else -> {
                 bindFarmLink(R.id.devFarm, "https://sunflower-land.com/play/#/visit/1128976301583508")
                 bindLink(R.id.devPlayStore, "https://play.google.com/store/apps/details?id=com.sfl.browser")
+                val unlock = View.OnClickListener {
+                    if (Prefs.developerMode(this)) {
+                        Toast.makeText(this, R.string.developer_mode_already_enabled, Toast.LENGTH_SHORT).show()
+                    } else if (developerTaps.tap()) {
+                        Prefs.setDeveloperMode(this, true)
+                        Toast.makeText(this, R.string.developer_mode_enabled, Toast.LENGTH_LONG).show()
+                    }
+                }
+                findViewById<View>(R.id.donationAddress).setOnClickListener(unlock)
                 findViewById<Button>(R.id.copyDonationAddress).setOnClickListener {
                     val address = getString(R.string.settings_dev_donation_address)
                     getSystemService(ClipboardManager::class.java).setPrimaryClip(
@@ -67,6 +81,11 @@ class SettingsInfoActivity : PaletteActivity() {
         }
         NativeFont.apply(content)
         toolbar.post { NativeFont.apply(toolbar) }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putInt(STATE_DEVELOPER_TAPS, developerTaps.taps)
+        super.onSaveInstanceState(outState)
     }
 
     private fun bindFarmLink(button: Int, url: String) {
@@ -91,6 +110,7 @@ class SettingsInfoActivity : PaletteActivity() {
 
     companion object {
         private const val EXTRA_PAGE = "page"
+        private const val STATE_DEVELOPER_TAPS = "developerTaps"
         const val PAGE_ABOUT_DEV = 0
         const val PAGE_CREDITS = 1
         const val PAGE_TUTORIAL = 2

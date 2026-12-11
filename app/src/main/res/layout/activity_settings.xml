@@ -559,6 +559,12 @@
             android:text="@string/settings_about_dev" />
 
         <Button
+            android:id="@+id/btnDebugOptions"
+            style="@style/SettingsLinkButton"
+            android:text="@string/debug_options_title"
+            android:visibility="gone" />
+
+        <Button
             android:id="@+id/btnCredits"
             style="@style/SettingsLinkButton"
             android:text="@string/settings_credits" />
